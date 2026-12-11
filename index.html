@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crispy Queen — Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#9b0101;--red-hover:#c4161c;--surface:#fff8f6;--low:#fff1ec;--line:#e5bdb9;--text:#231915;--muted:#5c403d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:var(--surface);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:960px;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:5fr 7fr;box-shadow:0 10px 30px -12px rgba(155,1,1,.25)}
+
+  /* brand side */
+  .brand{background:var(--red);color:#fff;padding:40px 32px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:28px;text-align:center}
+  .brand img{width:min(260px,100%);height:auto;display:block;margin-top:8px}
+  .brand h2{font-size:22px;margin-bottom:6px}
+  .brand p{font-size:14px;opacity:.9;line-height:1.5}
+  .hours{width:100%;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);font-size:13px}
+  .hours b{display:block;font-size:11px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px;opacity:.85}
+
+  /* action side */
+  .main{padding:48px 40px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+  .main h1{font-size:34px;line-height:1.15;letter-spacing:-.4px}
+  .main .sub{color:var(--muted);margin-top:8px;font-size:15px}
+  .roles{display:grid;gap:14px}
+  .role{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;color:inherit;text-decoration:none;transition:border-color .12s,background .12s,box-shadow .12s}
+  .role:hover,.role:focus-visible{border-color:var(--red);background:var(--low);box-shadow:0 0 0 1px var(--red);outline:none}
+  .ico{flex:none;width:52px;height:52px;border-radius:14px;background:var(--low);color:var(--red);display:flex;align-items:center;justify-content:center}
+  .role:hover .ico{background:var(--red);color:#fff}
+  .ico svg{width:26px;height:26px}
+  .txt{flex:1;min-width:0}
+  .txt b{display:block;font-size:18px}
+  .txt span{font-size:13.5px;color:var(--muted)}
+  .arrow{flex:none;width:22px;height:22px;color:var(--red)}
+  .foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding-top:4px}
+  .foot button{background:none;border:0;font:inherit;color:var(--red);cursor:pointer}
+  .foot button:hover{text-decoration:underline}
+
+  .bye{display:none;text-align:center;gap:12px;flex-direction:column;align-items:center}
+  .bye.on{display:flex}.hide{display:none!important}
+  .bye button{padding:12px 24px;border:0;border-radius:10px;background:var(--red);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .bye button:hover{background:var(--red-hover)}
+
+  @media (max-width:760px){
+    body{padding:0;align-items:stretch}
+    .card{grid-template-columns:1fr;grid-template-rows:auto 1fr;border:0;border-radius:0;box-shadow:none;min-height:100vh}
+    .brand{padding:28px 24px 24px;gap:14px}
+    .brand img{width:150px}
+    .brand .tagline,.hours{display:none}
+    .main{padding:28px 20px 32px;justify-content:flex-start}
+    .main h1{font-size:28px}
+  }
+  .main h1,.bye h1{font-family:'Lora',Georgia,serif;font-weight:500}
+</style>
+</head>
+<body>
+<div class="card">
+  <section class="brand">
+    <img src="welcome-logo.png" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='Logo.png'}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo.png'}" alt="Crispy Queen logo">
+    <div class="hours"><b>Store Hours</b>Open daily · 6:00 AM – 10:00 PM</div>
+  </section>
+
+  <section class="main">
+    <div id="choose" style="display:contents">
+      <div>
+        <h1>Welcome back</h1>
+        <p class="sub">Choose how you'd like to log in.</p>
+      </div>
+
+      <div class="roles">
+        <a class="role" href="cashier-login.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="6" rx="1.5"/><path d="M6 9v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/><path d="M9 14h6M9 17h3"/></svg></span>
+          <span class="txt"><b>Cashier</b></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="role" href="admin-login.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+          <span class="txt"><b>Admin</b></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="foot"><span>Crispy Queen &copy; 2026</span><button id="go-exit" type="button">Exit</button></div>
+    </div>
+
+    <div id="bye" class="bye">
+      <h1>Goodbye!</h1>
+      <p class="sub">You can now close this tab.</p>
+      <button id="go-again" type="button">Back to Log In</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  const choose = document.getElementById('choose'), bye = document.getElementById('bye');
+  const toggle = leaving => { choose.classList.toggle('hide', leaving); bye.classList.toggle('on', leaving); };
+  document.getElementById('go-exit').onclick = () => { window.close(); toggle(true); };  /* browsers only let scripts close tabs they opened, so also show a goodbye screen */
+  document.getElementById('go-again').onclick = () => toggle(false);
+</script>
+</body>
+</html>

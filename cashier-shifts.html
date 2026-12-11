@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cashiers &amp; Shifts — Crispy Queen POS &amp; Admin</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Admin Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 pb-4 border-b border-outline-variant">
+          <img src="../assets/logo.png" alt="Crispy Queen Logo" class="w-11 h-11 object-contain rounded-md">
+          <div>
+            <p class="font-headline text-headline-md text-on-surface leading-none">Crispy Queen</p>
+            <p class="font-label text-label-sm text-primary uppercase mt-1">Admin Portal</p>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1.5">
+          <a href="admin-dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="menu-management.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+            <span>Menu Management</span>
+          </a>
+          <a href="sales-report.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span>Sales Report</span>
+          </a>
+          <a href="transactions.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+            <span>Transactions</span>
+          </a>
+          <a href="cashiers-shifts.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">badge</span>
+            <span>Cashiers &amp; Shifts</span>
+          </a>
+          <a href="account-settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span>Account &amp; Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-3 pt-6 border-t border-outline-variant">
+        <a href="cashier-pos.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-md bg-secondary-container text-on-secondary-container font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+            <span>Open Cashier POS</span>
+          </span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <div class="w-9 h-9 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-label text-label-md">AU</div>
+          <div class="min-w-0">
+            <p class="font-title text-body-md text-on-surface truncate">Admin User</p>
+            <p class="font-body text-label-sm text-on-surface-variant truncate">admin@crispyqueen.com</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-6 lg:p-8 flex flex-col gap-8">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface">Cashiers &amp; Shifts</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">Monitor shift sales performance and manage cashier accounts.</p>
+        </div>
+        <button id="add-cashier-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Add New Cashier</span>
+        </button>
+      </header>
+
+      <!-- Shift Performance Cards -->
+      <section aria-label="Sales by Cashier" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface">Jamaica Olit</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Opening Shift · 6:00 AM – 2:00 PM</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">ON DUTY</span>
+          </div>
+          <div class="grid grid-cols-4 gap-3 pt-4 border-t border-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Time In</p>
+              <p class="font-title text-body-md text-on-surface tabular-nums">6:00 AM</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Time Out</p>
+              <p class="font-title text-body-md text-on-surface tabular-nums">2:00 PM</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Orders</p>
+              <p class="font-title text-title-md text-on-surface tabular-nums">67</p>
+            </div>
+            <div class="text-right">
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Sales</p>
+              <p class="font-title text-title-md text-primary tabular-nums">₱1,000.00</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface">Jamal Olit</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Closing Shift · 2:00 PM – 10:00 PM</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">SHIFT ENDED</span>
+          </div>
+          <div class="grid grid-cols-4 gap-3 pt-4 border-t border-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Time In</p>
+              <p class="font-title text-body-md text-on-surface tabular-nums">2:00 PM</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Time Out</p>
+              <p class="font-title text-body-md text-on-surface tabular-nums">10:00 PM</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Orders</p>
+              <p class="font-title text-title-md text-on-surface tabular-nums">67</p>
+            </div>
+            <div class="text-right">
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Sales</p>
+              <p class="font-title text-title-md text-primary tabular-nums">₱1,000.00</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Manage Cashiers Directory -->
+      <section aria-label="Manage Cashiers" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">Manage Cashiers</h2>
+          <div role="tablist" aria-label="Filter by shift" class="inline-flex items-center gap-1 p-1 rounded-md bg-surface-container border border-outline-variant">
+            <button type="button" role="tab" data-shift="All" aria-selected="true" class="shift-tab px-4 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-lg">All</button>
+            <button type="button" role="tab" data-shift="Opening" aria-selected="false" class="shift-tab px-4 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg">Opening</button>
+            <button type="button" role="tab" data-shift="Closing" aria-selected="false" class="shift-tab px-4 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg">Closing</button>
+          </div>
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 text-label-md font-label text-on-surface-variant uppercase">Cashier Name</th>
+                <th scope="col" class="px-5 py-3.5 text-label-md font-label text-on-surface-variant uppercase">Email &amp; Contact</th>
+                <th scope="col" class="px-5 py-3.5 text-label-md font-label text-on-surface-variant uppercase">Assigned Shift</th>
+                <th scope="col" class="px-5 py-3.5 text-label-md font-label text-on-surface-variant uppercase">Status</th>
+                <th scope="col" class="px-5 py-3.5 text-label-md font-label text-on-surface-variant uppercase text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cashier-tbody" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Cashier Modal -->
+  <div id="cashier-modal" class="hidden fixed inset-0 z-50 bg-scrim/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cashier-modal-title">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 id="cashier-modal-title" class="font-headline text-headline-md text-on-surface">Edit Cashier</h2>
+        <button id="close-cashier-modal" type="button" aria-label="Close dialog" class="w-9 h-9 rounded-md border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form id="cashier-form" class="flex flex-col gap-4">
+        <input type="hidden" id="cashier-idx" value="-1">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Full Name</span>
+          <input id="c-name" type="text" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Email</span>
+          <input id="c-email" type="email" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Contact Number</span>
+            <input id="c-phone" type="tel" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Assigned Shift</span>
+            <select id="c-shift" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="Opening">Opening (6AM–2PM)</option>
+              <option value="Closing">Closing (2PM–10PM)</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+          <span class="font-label text-label-md text-on-surface">Account Active</span>
+          <input id="c-active" type="checkbox" checked class="rounded text-primary focus:ring-primary">
+        </label>
+        <div class="flex items-center justify-between pt-2">
+          <button id="remove-cashier-btn" type="button" class="font-label text-label-md text-error hover:underline">Remove Cashier</button>
+          <div class="flex items-center gap-2">
+            <button id="cancel-cashier-modal" type="button" class="px-4 py-2 rounded-md border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const cashiers = [
+      { name: 'Jamaica Ong', email: 'jamaica@crispyqueen.com', phone: '0917 123 1234', shift: 'Opening', hours: '6:00 AM – 2:00 PM', active: true },
+      { name: 'Princess Ong', email: 'princess@crispyqueen.com', phone: '0917 555 8821', shift: 'Closing', hours: '2:00 PM – 10:00 PM', active: false },
+      { name: 'Jamal Olit', email: 'jamal@crispyqueen.com', phone: '0918 442 1902', shift: 'Closing', hours: '2:00 PM – 10:00 PM', active: true }
+    ];
+    let shiftFilter = 'All';
+
+    function renderCashiers() {
+      const list = cashiers.filter(c => shiftFilter === 'All' || c.shift === shiftFilter);
+      document.getElementById('cashier-tbody').innerHTML = list.map(c => {
+        const idx = cashiers.indexOf(c);
+        return `
+          <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+            <td class="px-5 py-3.5 font-title text-body-md text-on-surface">${c.name}</td>
+            <td class="px-5 py-3.5 text-body-md text-on-surface-variant">${c.email} · <span class="tabular-nums">${c.phone}</span></td>
+            <td class="px-5 py-3.5 text-body-md text-on-surface">${c.shift} · ${c.hours}</td>
+            <td class="px-5 py-3.5">
+              <span class="px-2.5 py-1 rounded-full font-label text-label-sm ${c.active ? 'bg-success-container text-on-success-container' : 'bg-surface-container-highest text-on-surface-variant'}">
+                ${c.active ? 'ACTIVE' : 'INACTIVE'}
+              </span>
+            </td>
+            <td class="px-5 py-3.5 text-right">
+              <button type="button" onclick="openEditCashier(${idx})" class="px-3 py-1.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container">Edit</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    const modal = document.getElementById('cashier-modal');
+    window.openEditCashier = function(idx) {
+      const c = cashiers[idx];
+      document.getElementById('cashier-modal-title').textContent = 'Edit Cashier';
+      document.getElementById('cashier-idx').value = idx;
+      document.getElementById('c-name').value = c.name;
+      document.getElementById('c-email').value = c.email;
+      document.getElementById('c-phone').value = c.phone;
+      document.getElementById('c-shift').value = c.shift;
+      document.getElementById('c-active').checked = c.active;
+      document.getElementById('remove-cashier-btn').classList.remove('hidden');
+      modal.classList.remove('hidden');
+    };
+
+    document.getElementById('add-cashier-btn').addEventListener('click', () => {
+      document.getElementById('cashier-modal-title').textContent = 'Add New Cashier';
+      document.getElementById('cashier-idx').value = -1;
+      document.getElementById('cashier-form').reset();
+      document.getElementById('c-active').checked = true;
+      document.getElementById('remove-cashier-btn').classList.add('hidden');
+      modal.classList.remove('hidden');
+    });
+
+    ['close-cashier-modal', 'cancel-cashier-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => modal.classList.add('hidden'));
+    });
+
+    document.getElementById('remove-cashier-btn').addEventListener('click', () => {
+      const idx = parseInt(document.getElementById('cashier-idx').value, 10);
+      if (idx >= 0) cashiers.splice(idx, 1);
+      modal.classList.add('hidden');
+      renderCashiers();
+    });
+
+    document.getElementById('cashier-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('cashier-idx').value, 10);
+      const shift = document.getElementById('c-shift').value;
+      const entry = {
+        name: document.getElementById('c-name').value.trim(),
+        email: document.getElementById('c-email').value.trim(),
+        phone: document.getElementById('c-phone').value.trim(),
+        shift,
+        hours: shift === 'Opening' ? '6:00 AM – 2:00 PM' : '2:00 PM – 10:00 PM',
+        active: document.getElementById('c-active').checked
+      };
+      if (idx >= 0) cashiers[idx] = entry;
+      else cashiers.push(entry);
+      modal.classList.add('hidden');
+      renderCashiers();
+    });
+
+    document.querySelectorAll('.shift-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        shiftFilter = btn.dataset.shift;
+        document.querySelectorAll('.shift-tab').forEach(b => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active);
+          b.className = active
+            ? 'shift-tab px-4 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-lg'
+            : 'shift-tab px-4 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+        });
+        renderCashiers();
+      });
+    });
+
+    renderCashiers();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crispy Queen – New Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --maroon: #9b0f1a;
+  --dark: #7d0b14;
+  --bg: #fff4f2;
+  --card: #fff;
+  --border: #f1d9d5;
+  --pink: #fde9e5;
+  --text: #2b1a1a;
+  --muted: #7a6a6a;
+  --yellow: #f4b52a;
+  --green: #1f8a4c;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+}
+
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  text-align: center;
+  padding: 4px 0 18px;
+}
+
+.brand h1 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.brand span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: #3a2a2a;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.nav a:hover {
+  background: #fbeceb;
+}
+
+.nav a.active {
+  color: #fff;
+  background: var(--maroon);
+}
+
+.nav a.active:hover {
+  background: var(--dark);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.admin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.admin-btn:hover {
+  background: #fbeceb;
+}
+
+.admin-btn .l {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 0;
+  border-top: 1px solid var(--border);
+}
+
+.avatar {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.user b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.user small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 26px 34px 34px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page-head h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.page-head p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--maroon);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--dark);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn.secondary {
+  border: 1px solid var(--border);
+  color: var(--maroon);
+  background: #fff;
+}
+
+.btn.secondary:hover {
+  background: var(--pink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 18px;
+}
+
+.menu {
+  min-width: 0;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.search {
+  flex: 1;
+  min-width: 210px;
+}
+
+.search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: #fff;
+  font-size: 13px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.categories button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: #4a3030;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.categories button[aria-pressed="true"] {
+  border-color: var(--maroon);
+  color: #fff;
+  background: var(--maroon);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product {
+  display: flex;
+  min-height: 166px;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card);
+}
+
+.product-top {
+  position: relative;
+  display: flex;
+  height: 140px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.food-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border-radius: 9px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.category-label {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.product h3 {
+  margin-top: 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product p {
+  flex: 1;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.price {
+  color: var(--maroon);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.add {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--maroon);
+  background: var(--pink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.add:hover {
+  color: #fff;
+  background: var(--maroon);
+}
+
+.cart {
+  position: sticky;
+  top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-head h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.count {
+  padding: 5px 8px;
+  border-radius: 20px;
+  color: var(--maroon);
+  background: var(--pink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cart-items {
+  overflow: auto;
+  max-height: 350px;
+  padding: 0 16px;
+}
+
+.cart-empty {
+  padding: 26px 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.cart-line {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-line-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cart-line-main strong {
+  white-space: nowrap;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.qty button {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--maroon);
+  background: #fff;
+  font-weight: 700;
+}
+
+.remove {
+  border: 0;
+  color: var(--muted);
+  background: none;
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.cart-foot {
+  padding: 15px 16px 16px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.total strong {
+  color: var(--maroon);
+}
+
+.checkout {
+  width: 100%;
+}
+
+.notice {
+  min-height: 14px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  padding: 28px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  background: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: column;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .admin-btn {
+    margin-top: 10px;
+  }
+
+  main {
+    padding: 20px 16px 28px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart {
+    position: static;
+    order: -1;
+  }
+
+  .cart-items {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 440px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product {
+    min-height: 160px;
+    padding: 11px;
+  }
+
+  .page-head {
+    align-items: center;
+  }
+
+  .page-head h2 {
+    font-size: 26px;
+  }
+
+  .categories {
+    width: 100%;
+  }
+}
+  .brand { box-sizing: border-box; height: 62px; flex: 0 0 62px; }
+</style>
+<style>
+/* smooth tab switching: keep the page width the same whether or not a scrollbar is needed, and cross-fade between pages */
+html { scrollbar-gutter: stable; }
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .12s; }
+</style>
+<script src="cq.js"></script>
+<script src="cashier_data.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Crispy Queen</h1>
+      <span>Cashier POS</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="cashier_dashboard.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="cashier_newOrder.html" class="active" aria-current="page">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        New Order
+      </a>
+      <a href="cashier_salesReport.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        Sales Report
+      </a>
+      <a href="cashier_transaction.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+        Transactions
+      </a>
+      <a href="cashier_settings.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="admin-btn" type="button">
+      <span class="l">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Log out
+      </span>
+    </button>
+    <div class="user">
+      <div class="avatar" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+      </div>
+      <div>
+        <b>Cashier</b>
+        <small>Opening · On Duty</small>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="page-head">
+      <div>
+        <h2>New Order</h2>
+        <p>Select items from the menu and add them to the current order.</p>
+      </div>
+      <button
+        class="btn secondary"
+        id="backButton"
+        type="button"
+      >
+        Back
+      </button>
+    </header>
+
+    <div class="layout">
+      <section class="menu" aria-label="Menu">
+        <div class="tools">
+          <label class="search">
+            <input
+              id="search"
+              type="search"
+              placeholder="Search menu items..."
+              aria-label="Search menu items"
+            >
+          </label>
+          <div
+            class="categories"
+            id="categories"
+            role="group"
+            aria-label="Filter by category"
+          >
+            <button type="button" aria-pressed="true" data-category="All">All</button>
+            <button type="button" aria-pressed="false" data-category="Meals">Meals</button>
+            <button type="button" aria-pressed="false" data-category="Drinks">Drinks</button>
+          </div>
+        </div>
+        <div class="products" id="products" aria-live="polite"></div>
+      </section>
+
+      <aside class="cart" aria-label="Current order">
+        <div class="cart-head">
+          <h3>Current Order</h3>
+          <span class="count" id="itemCount">0 items</span>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-foot">
+          <div class="total">
+            <span>Total</span>
+            <strong id="cartTotal">₱0.00</strong>
+          </div>
+          <button class="btn checkout" id="checkout" type="button" disabled>
+            Proceed to Payment
+          </button>
+          <p class="notice" id="notice" role="status"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+<script>
+  /* Menu comes from the admin's Menu Management (same storage) */
+  let menuItems = CashierData.getMenu();
+
+  const peso = (value) =>
+    "₱" +
+    value.toLocaleString("en-PH", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  const products = document.getElementById("products");
+  const cartItems = document.getElementById("cartItems");
+  const notice = document.getElementById("notice");
+  const search = document.getElementById("search");
+  const categoryButtons = document.querySelectorAll("#categories button");
+  const checkoutButton = document.getElementById("checkout");
+
+  let category = "All";
+  let removedFromCart = 0;
+  let cart = { items: [] };
+
+  function saveCart() {
+    sessionStorage.setItem("cashierOrder", JSON.stringify(cart));
+  }
+
+  function loadCart() {
+    const savedCart = sessionStorage.getItem("cashierOrder");
+    cart = savedCart ? JSON.parse(savedCart) : { items: [] };
+
+    if (!cart || !Array.isArray(cart.items)) {
+      throw new TypeError("The saved order is not in a valid format.");
+    }
+
+    /* keep only items that are still on the menu and available; use the admin's current name and price */
+    const before = cart.items.length;
+
+    cart.items = cart.items
+      .filter((cartItem) =>
+        menuItems.some(
+          (item) => item.id === String(cartItem.id) && item.available !== false,
+        ),
+      )
+      .map((cartItem) => {
+        const product = menuItems.find((item) => item.id === String(cartItem.id));
+
+        return { ...cartItem, id: product.id, name: product.name, price: product.price };
+      });
+    removedFromCart = before - cart.items.length;
+
+    saveCart();
+  }
+
+  loadCart();
+
+  function renderMenu() {
+    const query = search.value.trim().toLowerCase();
+    const filteredItems = menuItems.filter((item) => {
+      const isAvailable = item.available !== false;
+      const matchesCategory = category === "All" || item.category === category;
+      const matchesSearch = item.name.toLowerCase().includes(query);
+
+      return isAvailable && matchesCategory && matchesSearch;
+    });
+
+    products.innerHTML = filteredItems.length
+      ? filteredItems
+          .map(
+            (item) => `
+              <article class="product">
+                <div class="product-top">
+                  <img
+                    class="food-image"
+                    src="${item.image}"
+                    alt="${item.name}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='Logo.png'"
+                  >
+                  <span class="category-label">${item.category}</span>
+                </div>
+                <h3>${item.name}</h3>
+                <p>${item.description}</p>
+                <div class="product-bottom">
+                  <span class="price">${peso(item.price)}</span>
+                  <button
+                    class="add"
+                    type="button"
+                    data-add="${item.id}"
+                    aria-label="Add ${item.name}"
+                  >
+                    + Add
+                  </button>
+                </div>
+              </article>
+            `,
+          )
+          .join("")
+      : '<p class="no-results">No menu items match your search.</p>';
+  }
+
+  function renderCart() {
+    const itemCount = cart.items.reduce((total, item) => total + item.quantity, 0);
+    const total = cart.items.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0,
+    );
+
+    document.getElementById("itemCount").textContent =
+      itemCount + (itemCount === 1 ? " item" : " items");
+    document.getElementById("cartTotal").textContent = peso(total);
+    checkoutButton.disabled = itemCount === 0;
+
+    cartItems.innerHTML = cart.items.length
+      ? cart.items
+          .map(
+            (item) => `
+              <div class="cart-line">
+                <div class="cart-line-main">
+                  <span>${item.name}</span>
+                  <strong>${peso(item.price * item.quantity)}</strong>
+                </div>
+                <div class="cart-controls">
+                  <div class="qty">
+                    <button
+                      type="button"
+                      data-change="-1"
+                      data-id="${item.id}"
+                      aria-label="Decrease ${item.name} quantity"
+                    >
+                      −
+                    </button>
+                    <span>${item.quantity}</span>
+                    <button
+                      type="button"
+                      data-change="1"
+                      data-id="${item.id}"
+                      aria-label="Increase ${item.name} quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button class="remove" type="button" data-remove="${item.id}">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            `,
+          )
+          .join("")
+      : '<p class="cart-empty">Your order is empty.<br>Add items from the menu to get started.</p>';
+  }
+
+  window.addEventListener("pageshow", () => {
+    menuItems = CashierData.getMenu();
+    loadCart();
+    renderMenu();
+    renderCart();
+    notice.textContent = removedFromCart
+      ? "Some items are no longer available and were removed from the order."
+      : "";
+  });
+
+  /* the admin changed the menu (or another cashier sold something): refresh */
+  CashierData.onChange(() => {
+    menuItems = CashierData.getMenu();
+    loadCart();
+    renderMenu();
+    renderCart();
+    if (removedFromCart) {
+      notice.textContent =
+        "Some items are no longer available and were removed from the order.";
+    }
+  });
+
+  products.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-add]");
+
+    if (!button) {
+      return;
+    }
+
+    const product = menuItems.find((item) => item.id === button.dataset.add);
+
+    if (!product) {
+      return;
+    }
+
+    const cartItem = cart.items.find((item) => item.id === product.id);
+
+    if (cartItem) {
+      cartItem.quantity += 1;
+    } else {
+      cart.items.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        quantity: 1,
+      });
+    }
+
+    saveCart();
+    renderCart();
+    notice.textContent = product.name + " added to order.";
+  });
+
+  cartItems.addEventListener("click", (event) => {
+    const changeButton = event.target.closest("[data-change]");
+    const removeButton = event.target.closest("[data-remove]");
+    const itemId = changeButton
+      ? changeButton.dataset.id
+      : removeButton && removeButton.dataset.remove;
+
+    if (!itemId) {
+      return;
+    }
+
+    const item = cart.items.find((entry) => entry.id === itemId);
+
+    if (!item) {
+      return;
+    }
+
+    const quantityChange = Number(changeButton && changeButton.dataset.change);
+
+    if (removeButton || item.quantity + quantityChange < 1) {
+      cart.items = cart.items.filter((entry) => entry.id !== itemId);
+    } else {
+      item.quantity += quantityChange;
+    }
+
+    saveCart();
+    renderCart();
+    notice.textContent = "Order updated.";
+  });
+
+  document.getElementById("categories").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-category]");
+
+    if (!button) {
+      return;
+    }
+
+    category = button.dataset.category;
+    categoryButtons.forEach((categoryButton) => {
+      categoryButton.setAttribute(
+        "aria-pressed",
+        String(categoryButton === button),
+      );
+    });
+    renderMenu();
+  });
+
+  search.addEventListener("input", renderMenu);
+
+  checkoutButton.addEventListener("click", () => {
+    if (cart.items.length > 0) {
+      location.href = "cashier_proceedPayment.html";
+    }
+  });
+
+  document.getElementById("backButton").addEventListener("click", () => {
+    if (history.length > 1) {
+      history.back();
+    } else {
+      location.href = "cashier_dashboard.html";
+    }
+  });
+
+  renderMenu();
+  renderCart();
+</script>
+<script src="voice-order.js"></script>
+</body>
+</html>

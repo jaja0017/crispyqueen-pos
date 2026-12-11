@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crispy Queen – Cashier Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --maroon: #9b0f1a;
+  --maroon-dark: #7d0b14;
+  --bg: #fff4f2;
+  --card: #fff;
+  --border: #f1d9d5;
+  --pink: #fde9e5;
+  --text: #2b1a1a;
+  --muted: #7a6a6a;
+  --yellow: #f4b52a;
+  --green: #1f8a4c;
+  --gold: #8a6d0b;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: 0 0 200px;
+  flex-direction: column;
+  height: 100vh;
+  padding: 18px 12px 14px;
+  border-right: 1px solid var(--border);
+  background: #fff;
+}
+
+.brand {
+  margin-bottom: 14px;
+  padding: 2px 0 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.brand h1 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.brand span {
+  display: block;
+  margin-top: 2px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: #3a2a2a;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.nav a:hover {
+  background: #fbeceb;
+}
+
+.nav a.active {
+  color: #fff;
+  background: var(--maroon);
+}
+
+.nav a.active:hover {
+  background: var(--maroon-dark);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.side-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--maroon);
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.side-btn:hover {
+  background: #fbeceb;
+}
+
+.side-btn.pink {
+  background: var(--pink);
+}
+
+.side-foot {
+  margin: 0 -12px;
+  padding: 10px 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--yellow);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.user b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.user small {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 26px 34px 34px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.page-head h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.page-head p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.page-head p.mono {
+  color: var(--maroon);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--maroon);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: var(--maroon-dark);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--pink);
+}
+
+.seg button {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 5px;
+  color: #4a3030;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.seg button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--maroon);
+}
+
+.range {
+  display: flex;
+  gap: 10px;
+}
+
+.range label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #4a3a3a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.range input {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  background: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 11px 16px;
+  color: #4a3a3a;
+  background: var(--pink);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.r {
+  text-align: right;
+}
+
+.oid {
+  color: var(--maroon);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.panel {
+  padding: 20px 18px 18px;
+}
+
+.panel h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.panel .hint {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.panel hr {
+  margin: 10px 0 14px;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #ead2cf;
+  border-radius: 7px;
+  color: var(--text);
+  background: #fff;
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.field input[readonly] {
+  color: var(--muted);
+  background: var(--pink);
+}
+
+.field input:focus {
+  outline: 2px solid var(--maroon);
+  outline-offset: 0;
+  border-color: var(--maroon);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.msg {
+  min-height: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  text-align: right;
+}
+
+.msg.ok {
+  color: var(--green);
+}
+
+.msg.err {
+  color: var(--maroon);
+}
+
+@media (max-width: 680px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .side-btn,
+  .side-foot {
+    margin-top: 10px;
+  }
+
+  main {
+    padding: 18px 14px 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  width: 200px;
+  flex: 0 0 200px;
+  height: 100vh;
+  padding: 18px 12px 14px;
+  background: #fff;
+}
+
+.brand {
+  margin: 0;
+  padding: 4px 0 18px;
+  border: 0;
+}
+
+.brand h1 {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.brand span {
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 1.4px;
+}
+
+.nav {
+  gap: 4px;
+}
+
+.nav a {
+  gap: 8px;
+  font-weight: 500;
+}
+
+.nav a svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.admin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--maroon);
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.admin-btn:hover {
+  background: #fbeceb;
+}
+
+.admin-btn .l {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 0;
+  border-top: 1px solid var(--border);
+}
+
+.avatar {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.user b {
+  font-weight: 600;
+}
+
+.user small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 680px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .admin-btn {
+    margin-top: 10px;
+  }
+}
+  .brand { box-sizing: border-box; height: 62px; flex: 0 0 62px; }
+</style>
+<style>
+/* smooth tab switching: keep the page width the same whether or not a scrollbar is needed, and cross-fade between pages */
+html { scrollbar-gutter: stable; }
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .12s; }
+</style>
+<script src="cq.js"></script>
+<script src="cashier_data.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <h1>Crispy Queen</h1>
+    <span>Cashier POS</span>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a href="cashier_dashboard.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="cashier_newOrder.html">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      New Order
+    </a>
+    <a href="cashier_salesReport.html">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+      Sales Report
+    </a>
+    <a href="cashier_transaction.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+      Transactions
+    </a>
+    <a href="cashier_settings.html" class="active" aria-current="page">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      Settings
+    </a>
+  </nav>
+  <div class="spacer"></div>
+  <button class="admin-btn" type="button">
+    <span class="l">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      Log out
+    </span>
+  </button>
+  <div class="user">
+    <div class="avatar" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+    </div>
+    <div>
+      <b>Cashier</b>
+      <small>Opening · On Duty</small>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <header class="page-head">
+    <div>
+      <h2>Cashier Settings</h2>
+      <p>Manage your profile and password.</p>
+    </div>
+    <button class="btn" id="backButton" type="button">Back</button>
+  </header>
+
+  <div class="grid">
+    <section class="card panel" aria-labelledby="pf">
+      <h3 id="pf">Profile Details</h3>
+      <p class="hint">Your name and contact information.</p>
+      <hr>
+      <form id="profileForm">
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="username">Username (used to log in)</label>
+          <input id="username" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label for="phone">Contact Number</label>
+          <input id="phone" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX">
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Save Changes</button>
+        </div>
+        <p class="msg" id="profileMsg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card panel" aria-labelledby="up">
+      <h3 id="up">Update Password</h3>
+      <p class="hint">Use at least 8 characters, with a number and a symbol.</p>
+      <hr>
+      <form id="pwForm" novalidate>
+        <div class="field">
+          <label for="cur">Current Password</label>
+          <input id="cur" type="password" autocomplete="current-password">
+        </div>
+        <div class="field">
+          <label for="new">New Password</label>
+          <input id="new" type="password" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="conf">Confirm New Password</label>
+          <input id="conf" type="password" autocomplete="new-password">
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Change Password</button>
+        </div>
+        <p class="msg" id="pwMsg" role="status"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="password-eye.js"></script>
+<script>
+  const showMessage = (element, text, isSuccess) => {
+    element.textContent = text;
+    element.className = "msg " + (isSuccess ? "ok" : "err");
+  };
+
+  document.getElementById("pwForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const message = document.getElementById("pwMsg");
+    const newPassword = document.getElementById("new").value;
+    const confirmPassword = document.getElementById("conf").value;
+
+    if (
+      newPassword.length < 8 ||
+      !/\d/.test(newPassword) ||
+      !/[^A-Za-z0-9]/.test(newPassword)
+    ) {
+      showMessage(
+        message,
+        "Use at least 8 characters, with a number and a symbol.",
+        false,
+      );
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      showMessage(message, "New passwords do not match.", false);
+      return;
+    }
+
+    if (!CQ.setCashierPassword(document.getElementById("cur").value, newPassword)) {
+      showMessage(message, "Current password is incorrect.", false);
+      return;
+    }
+
+    event.target.reset();
+    showMessage(message, "Password changed.", true);
+  });
+
+  const account = CQ.get("cashier");
+  const field = (id) => document.getElementById(id);
+  field("fullName").value = account.name || "";
+  field("username").value = account.username;
+  field("email").value = account.email || "";
+  field("phone").value = account.phone || "";
+
+  field("profileForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const message = field("profileMsg");
+    const name = field("fullName").value.trim();
+
+    if (!name) {
+      showMessage(message, "Enter your full name.", false);
+      return;
+    }
+
+    CQ.setCashierProfile({
+      name,
+      email: field("email").value.trim(),
+      phone: field("phone").value.trim(),
+    });
+    CashierData.showName();
+    showMessage(message, "Profile changes saved.", true);
+  });
+
+  document.getElementById("backButton").addEventListener("click", () => {
+    if (history.length > 1) {
+      history.back();
+    } else {
+      location.href = "cashier_dashboard.html";
+    }
+  });
+</script>
+</body>
+</html>

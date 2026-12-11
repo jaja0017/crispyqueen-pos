@@ -1,0 +1,12 @@
+CQ.seed(); CQ.sidebar(); CQ.onChange(() => location.reload());
+const $ = CQ.$, o = CQ.live(), t0 = CQ.t0(), sum = CQ.sum;
+const td = o.filter(x => x.ts >= t0), ys = o.filter(x => x.ts >= t0 - 864e5 && x.ts < t0), menu = CQ.get('menu');
+$('d-date').textContent = new Date().toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' · Main Counter';
+const card = (l, ic, v, sub, cls, big) => `<article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between gap-3"><header class="flex items-center justify-between gap-2"><h2 class="font-label text-label-md text-on-surface-variant uppercase">${l}</h2><span class="material-symbols-outlined text-primary text-[22px]">${ic}</span></header><div><p class="font-headline ${big ? 'text-display-lg' : 'text-headline-lg'} text-on-surface tabular-nums">${v}</p><p class="font-body text-body-md ${cls} mt-1">${sub}</p></div></article>`;
+const diff = sum(ys) ? ((sum(td) - sum(ys)) / sum(ys) * 100).toFixed(1) : null;
+const voided = CQ.orders().filter(x => x.voided).length;
+$('kpis').innerHTML = card("Today's Sales", 'payments', CQ.peso(sum(td)), diff === null ? 'No sales yesterday' : (diff >= 0 ? '+' : '') + diff + '% vs yesterday', diff >= 0 ? 'text-success' : 'text-error', 1)
+  + card('Total Orders', 'shopping_bag', td.length, 'Avg. ' + CQ.peso(td.length ? sum(td) / td.length : 0) + ' per order', 'text-on-surface-variant', 1)
+  + card('Menu Items', 'restaurant_menu', menu.length, menu.filter(m => m.available).length + ' available', 'text-on-surface-variant', 1)
+  + card('Voided Orders', 'block', voided, 'Excluded from sales totals', 'text-on-surface-variant', 1);
+$('recent-tbody').innerHTML = o.slice(-5).reverse().map(x => `<tr class="hover:bg-surface-container-low"><td class="px-5 py-3.5 font-mono text-mono-md text-primary">${x.id}</td><td class="px-5 py-3.5 text-body-md text-on-surface">${x.items.map(i => i.qty + 'x ' + i.name).join(', ')}</td><td class="px-5 py-3.5 text-body-md text-on-surface-variant tabular-nums">${CQ.when(x.ts)}</td><td class="px-5 py-3.5 text-body-md font-title text-on-surface tabular-nums text-right">${CQ.peso(x.total)}</td></tr>`).join('');

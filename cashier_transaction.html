@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crispy Queen – Transactions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --maroon: #9b0f1a;
+        --maroon-dark: #7d0b14;
+        --bg: #fff4f2;
+        --card: #fff;
+        --border: #f1d9d5;
+        --pink: #fde9e5;
+        --text: #2b1a1a;
+        --muted: #7a6a6a;
+        --serif: "Lora", Georgia, serif;
+        --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        min-height: 100vh;
+        color: var(--text);
+        background: var(--bg);
+        font-family: var(--sans);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--maroon);
+        outline-offset: 2px;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex: 0 0 200px;
+        flex-direction: column;
+        height: 100vh;
+        padding: 18px 12px 14px;
+        border-right: 1px solid var(--border);
+        background: var(--card);
+      }
+
+      .brand {
+        margin-bottom: 14px;
+        padding: 2px 0 14px;
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .brand h1 {
+        font-family: var(--serif);
+        font-size: 19px;
+        font-weight: 500;
+      }
+
+      .brand span {
+        display: block;
+        margin-top: 2px;
+        color: #8a6d0b;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 12px;
+        border-radius: 6px;
+        color: #3a2a2a;
+        font-size: 13.5px;
+      }
+
+      .nav a:hover {
+        background: var(--pink);
+      }
+
+      .nav a.active {
+        color: #fff;
+        background: var(--maroon);
+      }
+
+      .nav a.active:hover {
+        background: var(--maroon-dark);
+      }
+
+      .spacer {
+        flex: 1;
+      }
+
+      main {
+        flex: 1;
+        min-width: 0;
+        padding: 26px 34px 34px;
+      }
+
+      .page-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .page-head h2 {
+        font-family: var(--serif);
+        font-size: 30px;
+        font-weight: 500;
+      }
+
+      .page-head p {
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 16px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--maroon);
+        background: var(--card);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .btn:hover {
+        background: var(--pink);
+      }
+
+      .table-card {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        padding: 11px 16px;
+        color: #4a3a3a;
+        background: var(--pink);
+        font-size: 10.5px;
+        letter-spacing: 0.9px;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      td {
+        padding: 12px 16px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+      }
+
+      .right {
+        text-align: right;
+      }
+
+      .order-id {
+        color: var(--maroon);
+        font-family: ui-monospace, Consolas, monospace;
+        font-weight: 600;
+      }
+
+      .empty {
+        padding: 26px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 680px) {
+        body {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          position: static;
+          flex-basis: auto;
+          width: 100%;
+          height: auto;
+        }
+
+        .nav {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+
+        .spacer {
+          display: none;
+        }
+
+        main {
+          padding: 18px 14px 28px;
+        }
+
+        .page-head {
+          align-items: center;
+        }
+      }
+
+      .sidebar {
+        width: 200px;
+        flex: 0 0 200px;
+        height: 100vh;
+        padding: 18px 12px 14px;
+        background: #fff;
+      }
+
+      .brand {
+        margin: 0;
+        padding: 4px 0 18px;
+        border: 0;
+      }
+
+      .brand h1 {
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+
+      .brand span {
+        margin-top: 2px;
+        color: var(--muted);
+        font-weight: 400;
+        letter-spacing: 1.4px;
+      }
+
+      .nav {
+        gap: 4px;
+      }
+
+      .nav a {
+        gap: 8px;
+        font-weight: 500;
+      }
+
+      .nav a svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+
+      .admin-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 9px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--maroon);
+        background: #fff;
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+
+      .admin-btn:hover {
+        background: #fbeceb;
+      }
+
+      .admin-btn .l {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 4px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .avatar {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        place-items: center;
+        border-radius: 50%;
+        background: #f4b52a;
+      }
+
+      .user b {
+        font-weight: 600;
+      }
+
+      .user small {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      @media (max-width: 680px) {
+        .sidebar {
+          position: static;
+          width: 100%;
+          height: auto;
+        }
+
+        .nav {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+
+        .spacer {
+          display: none;
+        }
+
+        .admin-btn {
+          margin-top: 10px;
+        }
+      }
+      .brand { box-sizing: border-box; height: 62px; flex: 0 0 62px; }
+    </style>
+  <style>
+/* smooth tab switching: keep the page width the same whether or not a scrollbar is needed, and cross-fade between pages */
+html { scrollbar-gutter: stable; }
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .12s; }
+</style>
+<script src="cq.js"></script>
+<script src="cashier_data.js"></script>
+</head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Crispy Queen</h1>
+        <span>Cashier POS</span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="cashier_dashboard.html">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="cashier_newOrder.html">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          New Order
+        </a>
+        <a href="cashier_salesReport.html">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          Sales Report
+        </a>
+        <a href="cashier_transaction.html" class="active" aria-current="page">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+          Transactions
+        </a>
+        <a href="cashier_settings.html">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          Settings
+        </a>
+      </nav>
+      <div class="spacer"></div>
+      <button class="admin-btn" type="button">
+        <span class="l">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Log out
+        </span>
+      </button>
+      <div class="user">
+        <div class="avatar" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+        </div>
+        <div>
+          <b>Cashier</b>
+          <small>Opening · On Duty</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="page-head">
+        <div>
+          <h2>Transactions</h2>
+          <p id="transactionCount">0 completed orders.</p>
+        </div>
+        <button
+          class="btn"
+          type="button"
+          onclick="if (history.length > 1) history.back(); else location.href = 'cashier_dashboard.html'"
+        >
+          Back
+        </button>
+      </header>
+
+      <section class="table-card" aria-label="Recent transactions">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Time</th>
+              <th>Items</th>
+              <th class="right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="transactionRows">
+            <tr><td class="empty" colspan="4">No completed transactions yet.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <script>
+      function renderTransactions() {
+        const transactions = CashierData.getTransactions({ today: true }).reverse();
+        const rows = document.getElementById("transactionRows");
+        const count = transactions.length;
+
+        document.getElementById("transactionCount").textContent =
+          `${count} completed ${count === 1 ? "order" : "orders"}.`;
+        rows.replaceChildren();
+
+        if (count === 0) {
+          const row = document.createElement("tr");
+          const empty = document.createElement("td");
+
+          empty.className = "empty";
+          empty.colSpan = 4;
+          empty.textContent = "No completed transactions yet.";
+          row.append(empty);
+          rows.append(row);
+          return;
+        }
+
+        transactions.forEach((transaction) => {
+          const row = document.createElement("tr");
+          const id = document.createElement("td");
+          const time = document.createElement("td");
+          const items = document.createElement("td");
+          const total = document.createElement("td");
+
+          id.className = "order-id";
+          id.textContent = `#${transaction.id}`;
+          time.textContent = new Date(transaction.createdAt).toLocaleTimeString(
+            "en-PH",
+            { hour: "numeric", minute: "2-digit" },
+          );
+          items.textContent = transaction.items
+            .map((item) => `${item.quantity}x ${item.name}`)
+            .join(", ");
+          total.className = "right";
+          total.textContent = CashierData.formatPeso(transaction.total);
+          row.append(id, time, items, total);
+          rows.append(row);
+        });
+      }
+
+      window.addEventListener("pageshow", renderTransactions);
+      window.addEventListener("storage", renderTransactions);
+      renderTransactions();
+    </script>
+  </body>
+</html>

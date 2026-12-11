@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crispy Queen – Cashier Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #9b0f1a;
+    --maroon-dark: #7d0b14;
+    --bg: #fff1ef;
+    --card: #ffffff;
+    --border: #f1dcd9;
+    --text: #2b1a1a;
+    --muted: #7a6a6a;
+    --yellow: #f4b52a;
+    --green: #2f9e5b;
+    --serif: "Lora", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  html, body, body { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+
+  /* Sidebar */
+  .sidebar {
+    box-sizing: border-box;
+    width: 200px;
+    flex-shrink: 0;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 12px 14px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .brand { text-align: center; padding: 4px 0 18px; }
+  .brand h1 { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: .2px; margin: 0; }
+  .brand span { display: block; font-size: 10px; letter-spacing: 1.4px; color: var(--muted); margin-top: 2px; text-transform: uppercase; }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px;
+    font-size: 13.5px; font-weight: 500;
+    border-radius: 6px;
+    color: #3a2a2a;
+    transition: background .15s;
+  }
+  .nav a:hover { background: #fbeceb; }
+  .nav a.active { background: var(--maroon); color: #fff; }
+  .nav a.active:hover { background: var(--maroon-dark); }
+  .spacer { flex: 1; }
+  .admin-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 12.5px; font-weight: 500;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--maroon);
+    margin-bottom: 10px;
+  }
+  .admin-btn:hover { background: #fbeceb; }
+  .admin-btn .l { display: flex; align-items: center; gap: 6px; }
+  .user { display: flex; align-items: center; gap: 8px; padding: 8px 4px 0; border-top: 1px solid var(--border); }
+  .avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--yellow);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .user b { display: block; font-size: 12.5px; font-weight: 600; }
+  .user small { font-size: 11px; color: var(--muted); }
+
+  /* Main */
+  main { flex: 1; padding: 26px 34px 34px; min-width: 0; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  .top-actions { display: flex; gap: 8px; align-items: center; }
+  .top h2 { margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.15; }
+  .top p { font-size: 13px; color: var(--muted); margin: 5px 0 0; }
+  .primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--maroon); color: #fff;
+    border: none; border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px; font-weight: 600;
+    white-space: nowrap;
+    transition: background .15s;
+  }
+  .primary:hover { background: var(--maroon-dark); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    position: relative;
+    min-height: 82px;
+  }
+  .stat .label { font-size: 10.5px; font-weight: 600; letter-spacing: 1px; color: #4a3a3a; text-transform: uppercase; }
+  .stat .icon { position: absolute; top: 12px; right: 14px; color: var(--maroon); display: grid; }
+  .stat .value { font-family: var(--serif); font-size: 28px; font-weight: 500; margin-top: 10px; }
+  .stat .value.red { color: var(--maroon); }
+  .stat .value.sm { font-family: var(--sans); font-size: 18px; font-weight: 600; margin-top: 12px; }
+  .stat .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .stat .icon.green { color: var(--green); }
+
+  .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .action {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 18px;
+    display: flex; align-items: center; gap: 14px;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .action:hover { border-color: #e4b9b4; box-shadow: 0 2px 10px rgba(155,15,26,.08); }
+  .tile {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .tile.red { background: var(--maroon); color: #fff; }
+  .tile.yellow { background: var(--yellow); color: #fff; }
+  .tile.pink { background: #fbe3e0; color: var(--maroon); }
+  .action .txt { flex: 1; min-width: 0; }
+  .action h3 { font-size: 14px; font-weight: 600; }
+  .action p { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .chev { color: var(--maroon); flex-shrink: 0; }
+
+  svg { display: block; }
+
+  @media (max-width: 900px) {
+    .stats, .actions { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; flex-direction: column; }
+    .nav { flex-direction: row; flex-wrap: wrap; }
+    .spacer { display: none; }
+    .admin-btn { margin-top: 10px; }
+    main { padding: 20px 16px 28px; }
+    .top { flex-direction: column; }
+  }
+  @media (max-width: 440px) {
+    .top h2 { font-size: 26px; }
+  }
+  .brand { box-sizing: border-box; height: 62px; flex: 0 0 62px; }
+</style>
+<style>
+/* smooth tab switching: keep the page width the same whether or not a scrollbar is needed, and cross-fade between pages */
+html { scrollbar-gutter: stable; }
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .12s; }
+</style>
+<script src="cq.js"></script>
+<script src="cashier_data.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <h1>Crispy Queen</h1>
+    <span>Cashier POS</span>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="cashier_dashboard.html" class="active" aria-current="page">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="cashier_newOrder.html">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      New Order
+    </a>
+    <a href="cashier_salesReport.html">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+      Sales Report
+    </a>
+    <a href="cashier_transaction.html">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+      Transactions
+    </a>
+    <a href="cashier_settings.html">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      Settings
+    </a>
+  </nav>
+
+  <div class="spacer"></div>
+
+  <button class="admin-btn" type="button">
+    <span class="l">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      Log out
+    </span>
+  </button>
+
+  <div class="user">
+    <div class="avatar" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+    </div>
+    <div>
+      <b>Cashier</b>
+      <small>Opening · On Duty</small>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <header class="top">
+    <div>
+      <h2>Hi, <span data-cashier-name>Cashier</span>!</h2>
+      <p id="dateLine">Wednesday, Sep 2, 2026 · 6:00 AM · Opening Shift (6:00 AM - 2:00 PM)</p>
+    </div>
+    <div class="top-actions">
+      <button class="primary" id="backButton" type="button">Back</button>
+      <a class="primary" href="cashier_newOrder.html">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        Start New Order
+      </a>
+    </div>
+  </header>
+
+  <section class="stats" id="sales-report" aria-label="Today's summary">
+    <div class="stat">
+      <div class="label">Today's Sales</div>
+      <div class="icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="value red" id="sales">₱0.00</div>
+    </div>
+    <div class="stat">
+      <div class="label">Orders Processed</div>
+      <div class="icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+      </div>
+      <div class="value" id="orders">0</div>
+    </div>
+    <div class="stat">
+      <div class="label">Shift Status</div>
+      <div class="icon green" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="value sm">Opening Shift</div>
+      <div class="sub">6:00 AM - 2:00 PM</div>
+    </div>
+  </section>
+
+  <!-- Shift Assistant (assistive AI) -->
+  <section id="cashier-insights" aria-label="Shift assistant"></section>
+
+  <section class="actions" aria-label="Quick actions">
+    <a href="cashier_newOrder.html" class="action">
+      <div class="tile red" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      </div>
+      <div class="txt">
+        <h3>New Order</h3>
+        <p>Ring up counter items and start a new order</p>
+      </div>
+      <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a href="cashier_salesReport.html" class="action">
+      <div class="tile yellow" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      </div>
+      <div class="txt">
+        <h3>Sales Report</h3>
+        <p>View today's totals and itemized breakdown</p>
+      </div>
+      <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a href="cashier_transaction.html" class="action">
+      <div class="tile pink" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+      </div>
+      <div class="txt">
+        <h3>Transactions</h3>
+        <p>Browse completed orders and reprint receipts</p>
+      </div>
+      <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a href="cashier_settings.html" class="action">
+      <div class="tile pink" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="16" r="2"/></svg>
+      </div>
+      <div class="txt">
+        <h3>Accounts &amp; Settings</h3>
+        <p>Update your profile, password, or sign out</p>
+      </div>
+      <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+</main>
+
+<script>
+  function renderSummary() {
+    const summary = CashierData.getSummary();
+
+    document.getElementById("sales").textContent =
+      CashierData.formatPeso(summary.totalSales);
+    document.getElementById("orders").textContent =
+      String(summary.orderCount);
+  }
+
+  document.getElementById("backButton").addEventListener("click", () => {
+    if (history.length > 1) {
+      history.back();
+    } else {
+      location.href = "cashier_dashboard.html";
+    }
+  });
+
+  window.addEventListener("pageshow", renderSummary);
+  window.addEventListener("storage", renderSummary);
+  renderSummary();
+</script>
+<script src="ai-insights.js"></script>
+<script src="cashier-insights.js"></script>
+</body>
+</html>
