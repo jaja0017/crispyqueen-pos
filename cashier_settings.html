@@ -560,7 +560,8 @@ td {
     margin-top: 10px;
   }
 }
-  .brand { box-sizing: border-box; height: 62px; flex: 0 0 62px; }
+  .brand { box-sizing: border-box; height: auto; flex: 0 0 auto; }
+  .brand .brand-logo { display: block; width: 64px; height: 64px; object-fit: contain; margin: 0 auto 8px; }
 </style>
 <style>
 /* smooth tab switching: keep the page width the same whether or not a scrollbar is needed, and cross-fade between pages */
@@ -574,7 +575,8 @@ html { scrollbar-gutter: stable; }
 <body>
 <aside class="sidebar">
   <div class="brand">
-    <h1>Crispy Queen</h1>
+    <img class="brand-logo" src="Logo.png" alt="Crispy Queen logo">
+      <h1>Crispy Queen</h1>
     <span>Cashier POS</span>
   </div>
   <nav class="nav" aria-label="Main">
